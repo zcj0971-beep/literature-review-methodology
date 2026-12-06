@@ -41,18 +41,11 @@
 
 ## 三、使用这个 skill 需要配置什么
 
-| 类别                                     | 项            | 内容                                                                         | 能否打包        |
-| ---------------------------------------- | ------------- | ---------------------------------------------------------------------------- | --------------- |
-| **A 随包交付**                     | skill 文件    | `SKILL.md` + `README.md` + `LICENSE.md`                                    | ✅ 可打包       |
-| **B 对方先装（软件环境）**         | Claude Code   | CLI 或 VSCode 扩展（skill 宿主）                                             | ❌ 对方自装     |
-|                                          | Node.js + npm | 较新版本                                                                     | ❌ 对方自装     |
-|                                          | Chrome        | 较新版本（agent-browser 驱动用）                                             | ❌ 对方自装     |
-|                                          | agent-browser | `npm i -g agent-browser && agent-browser install`                          | ❌ 对方自装     |
-| **C 对方自配（个性化，打不了包）** | 知网访问权限  | 学校/单位订阅，或知网个人账号                                                | ❌ 用自己的账号 |
-|                                          | 首次登录知网  | 生成会话 state（浏览器登录态，不能跨机器复制）                               | ❌ 本机登录生成 |
-|                                          | 关闭系统代理  | 若有代理会触发知网滑块                                                       | ❌ 按本机情况   |
-|                                          | 真人过滑块    | blockPuzzle 拼图，自动过不了                                                 | ❌ 手动拖       |
-| **D 跨平台路径**                   | 会话路径      | Windows `C:/tmp/cnki_session.json`；macOS/Linux `/tmp/` 或 `~/.cache/` | 已写进 SKILL.md |
+1. 安装 Claude Code（CLI 或 VS Code 扩展）、较新版本的 Node.js 与 npm，以及 Chrome。
+2. 安装 `agent-browser`：`npm i -g agent-browser && agent-browser install`。
+3. 准备知网访问权限，可以使用学校或单位订阅，也可以使用个人账号。
+4. 首次使用时在本机登录知网并生成会话 state。Windows 可保存到 `C:/tmp/cnki_session.json`；macOS/Linux 可保存到 `/tmp/cnki_session.json` 或 `~/.cache/cnki_session.json`。会话 state 不能跨机器复制使用。
+5. 如果系统代理影响知网访问，关闭代理后重试；遇到滑块拼图时手动完成验证。
 
 ---
 
